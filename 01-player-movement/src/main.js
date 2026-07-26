@@ -6,12 +6,16 @@ class MainScene extends Phaser.Scene {
     super('MainScene');
   }
 
-  create() {
+  create = () => {
     const centerX = this.scale.width / 2;
     const centerY = this.scale.height / 2;
 
-    this.add.rectangle(centerX, centerY, 48, 48, 0x3b82f6);
-  }
+    this.player = this.add.rectangle(centerX, centerY, 48, 48, 0x3b82f6);
+  };
+
+  update = () => {
+    this.player.rotation += 0.01;
+  };
 }
 
 const config = {
