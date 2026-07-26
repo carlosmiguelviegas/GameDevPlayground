@@ -6,10 +6,12 @@ export default class Player {
     this.scene = scene;
     this.width = 48;
     this.height = 48;
-
-    this.gameObject = scene.add.rectangle(x, y, this.width, this.height, 0x3b82f6);
-
     this.speed = 250;
+
+    this.direction = new Phaser.Math.Vector2();
+    
+    this.gameObject = scene.add.rectangle(x, y, this.width, this.height, 0x3b82f6);
+    
 
     this.keys = scene.input.keyboard.addKeys({
       up: 'W',
