@@ -4,7 +4,7 @@ import './style.css';
 class MainScene extends Phaser.Scene {
   constructor() {
     super('MainScene');
-    this.speed = 4;
+    this.speed = 250;
   }
 
   create = () => {
@@ -21,21 +21,22 @@ class MainScene extends Phaser.Scene {
     });
   };
 
-  update = () => {
+  update = (time, delta) => {
+    const deltaSeconds = delta / 1000;
     if (this.cursors.left.isDown) {
-        this.player.x -= this.speed;
+        this.player.x -= this.speed * deltaSeconds;
     }
 
     if (this.cursors.right.isDown) {
-        this.player.x += this.speed;
+        this.player.x += this.speed * deltaSeconds;
     }
 
     if (this.cursors.up.isDown) {
-        this.player.y -= this.speed;
+        this.player.y -= this.speed * deltaSeconds;
     }
 
     if (this.cursors.down.isDown) {
-        this.player.y += this.speed;
+        this.player.y += this.speed * deltaSeconds;
     }
   };
 }
