@@ -1,17 +1,19 @@
 import Phaser from 'phaser';
 
+import { PLAYER } from './config/player';
+
 export default class Player {
 
   constructor(scene, x, y) {
     this.scene = scene;
-    this.width = 48;
-    this.height = 48;
-    this.speed = 250;
+    this.width = PLAYER.WIDTH;
+    this.height = PLAYER.HEIGHT;
+    this.speed = PLAYER.SPEED;
 
     this.direction = new Phaser.Math.Vector2();
-    
-    this.gameObject = scene.add.rectangle(x, y, this.width, this.height, 0x3b82f6);
-    
+
+    this.gameObject = scene.add.rectangle(x, y, this.width, this.height, PLAYER.COLOR);
+
 
     this.keys = scene.input.keyboard.addKeys({
       up: 'W',
@@ -24,21 +26,33 @@ export default class Player {
   update = delta => {
     const deltaSeconds = delta / 1000;
 
+    this.direction.set(0, 0);
+
     if (this.keys.left.isDown) {
-      this.gameObject.x -= this.speed * deltaSeconds;
+      this.direction.x = -1;
     }
 
     if (this.keys.right.isDown) {
-      this.gameObject.x += this.speed * deltaSeconds;
+      this.direction.x = 1;
     }
 
     if (this.keys.up.isDown) {
-      this.gameObject.y -= this.speed * deltaSeconds;
+      this.direction.y = -1;
     }
 
     if (this.keys.down.isDown) {
-      this.gameObject.y += this.speed * deltaSeconds;
+      this.direction.y = 1;
     }
+
+    if (this.direction.lengthSq() > 0) {
+      this.direction.normalize();
+    }
+
+    this.gameObject.x +=
+      this.direction.x * this.speed * deltaSeconds;
+
+    this.gameObject.y +=
+      this.direction.y * this.speed * deltaSeconds;
 
     this.clampToWorld(this.scene);
   };
