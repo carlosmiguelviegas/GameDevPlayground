@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import './style.css';
 import Player from './Player.js';
+import DebugOverlay from './DebugOverlay.js';
 
 class MainScene extends Phaser.Scene {
   constructor() {
@@ -12,9 +13,13 @@ class MainScene extends Phaser.Scene {
     const centerY = this.scale.height / 2;
 
     this.player = new Player(this, centerX, centerY);
+    this.debugOverlay = new DebugOverlay(this);
   };
 
-  update = (time, delta) => this.player.update(delta);
+  update = (time, delta) => {
+    this.player.update(delta);
+    this.debugOverlay.update(this.player, Math.round(this.game.loop.actualFps));
+  };
 }
 
 const config = {
