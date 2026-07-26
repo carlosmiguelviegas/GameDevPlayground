@@ -75,4 +75,6 @@ export default class Player {
     );
 
   };
+
+  isMoving = () => this.direction.lengthSq() > 0;
 }

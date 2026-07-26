@@ -18,12 +18,10 @@ export default class DebugOverlay {
 
         this.text.setText([
             `FPS: ${fps}`,
-            '',
             `Position: (${player.gameObject.x.toFixed(2)}, ${player.gameObject.y.toFixed(2)})`,
-            '',
             `Direction: (${player.direction.x.toFixed(2)}, ${player.direction.y.toFixed(2)})`,
-            '',
-            `Speed: ${player.speed} px/s`
+            `Speed: ${player.speed} px/s`,
+            `Moving: ${player.isMoving()}`
         ]);
 
     };
