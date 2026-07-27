@@ -6,10 +6,14 @@ export class GameScene extends Phaser.Scene {
     super('GameScene');
   }
 
-  preload = () => this.load.image('player', 'assets/player/player.png');
+  preload = () => this.load.spritesheet('player', 'assets/player/player-walk.png', {
+    frameWidth: 32,
+    frameHeight: 32
+  });
 
   create = () => {
     this.player = new Player(this, 480, 270);
+    this.player.setFrame(0);
   };
 
   update = () => {
