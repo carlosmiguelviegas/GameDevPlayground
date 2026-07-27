@@ -5,17 +5,10 @@ export class GameScene extends Phaser.Scene {
     super('GameScene');
   }
 
-  preload = () => {
-    // Os assets serão carregados aqui.
-  };
+  preload = () => this.load.image('player', 'assets/player/player.png');
 
   create = () => {
-    this.add.text(480, 270, 'Projeto 02 - Assets and Camera', {
-        fontFamily: 'Arial',
-        fontSize: '32px',
-        color: '#ffffff'
-      })
-      .setOrigin(0.5);
+    this.add.image(480, 270,'player');
   };
 
   update = () => {
