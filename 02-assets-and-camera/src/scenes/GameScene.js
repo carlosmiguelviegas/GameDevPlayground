@@ -22,13 +22,5 @@ export class GameScene extends Phaser.Scene {
     this.cursors = this.input.keyboard.createCursorKeys();
   };
 
-  update = () => {
-    if (this.cursors.left.isDown) {
-        this.player.x -= 3;
-    }
-
-    if (this.cursors.right.isDown) {
-        this.player.x += 3;
-    }
-  };
+  update = () => this.player.update(this.cursors);
 }
