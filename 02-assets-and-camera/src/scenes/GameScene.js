@@ -12,6 +12,11 @@ export class GameScene extends Phaser.Scene {
   });
 
   create = () => {
+    this.anims.create({ key: 'player-walk',
+                        frames: this.anims.generateFrameNumbers('player', { start: 0, end: 3}),
+                        frameRate: 8,
+                        repeat: -1
+                      });
     this.player = new Player(this, 480, 270);
     this.player.setFrame(0);
   };
