@@ -19,9 +19,16 @@ export class GameScene extends Phaser.Scene {
                       });
     this.player = new Player(this, 480, 270);
     this.player.setFrame(0);
+    this.cursors = this.input.keyboard.createCursorKeys();
   };
 
   update = () => {
-    // A lógica executada a cada frame ficará aqui.
+    if (this.cursors.left.isDown) {
+        this.player.x -= 3;
+    }
+
+    if (this.cursors.right.isDown) {
+        this.player.x += 3;
+    }
   };
 }
