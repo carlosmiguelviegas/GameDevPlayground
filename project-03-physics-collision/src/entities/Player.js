@@ -1,0 +1,33 @@
+import Phaser from 'phaser';
+
+export class Player extends Phaser.GameObjects.Sprite {
+  constructor(scene, x, y) {
+      super(scene, x, y, 'player');
+      scene.add.existing(this);
+      this.speed = 3;
+  }
+
+  update = cursors => {
+    let isMoving = false;
+
+    if (cursors.left.isDown) {
+      this.x -= this.speed;
+      this.setFlipX(true);
+      isMoving = true;
+    }
+
+    if (cursors.right.isDown) {
+      this.x += this.speed;
+      this.setFlipX(false);
+      isMoving = true;
+    }
+
+    if (isMoving) {
+      this.play('player-walk', true);
+    } else {
+      this.stop();
+      this.setFrame(0);
+    }
+  };
+
+}
