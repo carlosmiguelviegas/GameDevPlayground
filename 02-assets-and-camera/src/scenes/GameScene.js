@@ -18,8 +18,8 @@ export class GameScene extends Phaser.Scene {
                         repeat: -1
                       });
     this.player = new Player(this, 480, 270);
-    this.player.setFrame(0);
     this.cursors = this.input.keyboard.createCursorKeys();
+    this.cameras.main.startFollow(this.player);
   };
 
   update = () => this.player.update(this.cursors);
