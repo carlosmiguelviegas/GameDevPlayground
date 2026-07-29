@@ -6,6 +6,12 @@ export const gameConfig = {
   width: 960,
   height: 540,
   backgroundColor: '#1d1d1d',
+  physics: {
+    default: 'arcade',
+    arcade: {
+      debug: false
+    }
+  },
   scene: [GameScene],
   scale: {
     mode: Phaser.Scale.FIT,
