@@ -10,15 +10,16 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
   update = cursors => {
     let isMoving = false;
+    this.setVelocity(0);
 
     if (cursors.left.isDown) {
-      this.x -= this.speed;
+      this.setVelocityX(-200);
       this.setFlipX(true);
       isMoving = true;
     }
 
     if (cursors.right.isDown) {
-      this.x += this.speed;
+      this.setVelocityX(200);
       this.setFlipX(false);
       isMoving = true;
     }
