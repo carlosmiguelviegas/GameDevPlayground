@@ -14,6 +14,8 @@ export class GameScene extends Phaser.Scene {
   create = () => {
     this.createAnimations();
     this.player = new Player(this, 480, 270);
+    this.ground = this.physics.add.staticImage(480, 520, 'ground');
+    this.physics.add.collider(this.player, this.ground);
     this.cursors = this.input.keyboard.createCursorKeys();
   };
 
