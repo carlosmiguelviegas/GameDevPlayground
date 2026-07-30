@@ -26,6 +26,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
       isMoving = true;
     }
 
+    if (Phaser.Input.Keyboard.JustDown(cursors.up) && this.body.touching.down) this.setVelocityY(-350);
+
     if (isMoving) {
       this.play('player-walk', true);
     } else {
