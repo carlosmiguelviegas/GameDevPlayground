@@ -2,33 +2,40 @@ import Phaser from 'phaser';
 
 export default class Player extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
-      super(scene, x, y, 'player');
-      scene.add.existing(this);
-      scene.physics.add.existing(this);
-      this.setCollideWorldBounds(true);
-      this.setGravityY(500);
-      this.speed = 3;
+    super(scene, x, y, 'player');
+    scene.add.existing(this);
+    scene.physics.add.existing(this);
+    this.setCollideWorldBounds(true);
+    this.setGravityY(500);
+    this.speed = 200;
   }
 
   update = cursors => {
-    let isMoving = false;
+    this.handleMovement(cursors);
+    this.handleJump(cursors);
+    this.handleAnimations();
+  };
+
+  handleMovement = cursors => {
     this.setVelocity(0);
 
     if (cursors.left.isDown) {
-      this.setVelocityX(-200);
+      this.setVelocityX(-this.speed);
       this.setFlipX(true);
-      isMoving = true;
     }
 
     if (cursors.right.isDown) {
-      this.setVelocityX(200);
+      this.setVelocityX(this.speed);
       this.setFlipX(false);
-      isMoving = true;
     }
+  };
 
+  handleJump = cursors => {
     if (Phaser.Input.Keyboard.JustDown(cursors.up) && this.body.touching.down) this.setVelocityY(-350);
+  };
 
-    if (isMoving) {
+  handleAnimations = () => {
+    if (this.body.velocity.x) {
       this.play('player-walk', true);
     } else {
       this.stop();
