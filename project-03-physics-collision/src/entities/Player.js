@@ -8,15 +8,18 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.moveSpeed = 200;
     this.jumpSpeed = 350;
     this.coyoteTime = 100;
+    this.jumpBufferTime = 120;
     this.lastGroundedTime = Number.NEGATIVE_INFINITY;
+    this.lastJumpPressedTime = Number.NEGATIVE_INFINITY;
     this.setCollideWorldBounds(true);
     this.setGravityY(500);
   }
 
   update = (cursors, time) => {
     this.updateGroundedState(time);
+    this.updateJumpBuffer(cursors, time);
     this.handleMovement(cursors);
-    this.handleJump(cursors);
+    this.handleJump(time);
     this.handleAnimations();
   };
 
@@ -27,6 +30,14 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
       this.lastGroundedTime = time;
     }
   };
+
+  updateJumpBuffer = (cursors, time) => {
+    if (Phaser.Input.Keyboard.JustDown(cursors.up)) {
+      this.lastJumpPressedTime = time;
+    }
+  };
+
+  hasBufferedJump = time => time - this.lastJumpPressedTime <= this.jumpBufferTime;
 
   handleMovement = cursors => {
     this.setVelocityX(0);
@@ -42,11 +53,10 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     }
   };
 
-  handleJump = (cursors, time) => {
-    const jumpPressed = Phaser.Input.Keyboard.JustDown(cursors.up);
-
-    if (jumpPressed && this.canJump(time)) {
+  handleJump = time => {
+    if (this.hasBufferedJump(time) && this.canJump(time)) {
       this.setVelocityY(-this.jumpSpeed);
+      this.lastJumpPressedTime = Number.NEGATIVE_INFINITY;
       this.lastGroundedTime = Number.NEGATIVE_INFINITY;
     }
   };
