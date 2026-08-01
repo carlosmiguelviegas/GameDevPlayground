@@ -13,6 +13,10 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.lastJumpPressedTime = Number.NEGATIVE_INFINITY;
     this.setCollideWorldBounds(true);
     this.setGravityY(500);
+    this.setBodySize(18, 28);
+    this.setOffset(7, 4);
+    this.setDebugBodyColor(0xff00ff);
+    this.body.debugShowVelocity = true;
   }
 
   update = (cursors, time) => {
