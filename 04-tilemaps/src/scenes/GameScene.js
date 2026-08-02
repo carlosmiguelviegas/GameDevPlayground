@@ -19,11 +19,14 @@ export class GameScene extends Phaser.Scene {
     const map = this.make.tilemap({ key: 'level-01' });
     const tileset = map.addTilesetImage('terrain', 'terrain');
     this.groundLayer = map.createLayer('Ground', tileset, 0, 0);
-    this.groundLayer.setCollisionByProperty({ collides: true, });
+    this.groundLayer.setCollisionByProperty({ collides: true });
+    this.groundLayer.setCollisionByExclusion([-1]);
     const playerSpawn = map.findObject('Objects', object => object.name === 'PlayerSpawn');
+    this.createPlaceholderTextures();
     this.createAnimations();
     this.player = new Player(this, playerSpawn.x, playerSpawn.y);
     this.physics.add.collider(this.player, this.groundLayer);
+    this.createMapObjects(map);
     this.cursors = this.input.keyboard.createCursorKeys();
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
@@ -44,5 +47,80 @@ export class GameScene extends Phaser.Scene {
     });
   };
 
+  createPlaceholderTextures = () => {
+    const coinGraphics = this.make.graphics({
+      x: 0,
+      y: 0,
+      add: false,
+    });
+
+    coinGraphics.fillStyle(0xffd700, 1);
+    coinGraphics.fillCircle(16, 16, 14);
+    coinGraphics.generateTexture('coin', 32, 32);
+    coinGraphics.destroy();
+
+    const exitGraphics = this.make.graphics({
+      x: 0,
+      y: 0,
+      add: false,
+    });
+
+    exitGraphics.fillStyle(0x22c55e, 1);
+    exitGraphics.fillRect(0, 0, 32, 64);
+    exitGraphics.generateTexture('level-exit', 32, 64);
+    exitGraphics.destroy();
+  };
+
+  createMapObjects = map => {
+    const objectLayer = map.getObjectLayer('Objects');
+
+    if (!objectLayer) {
+      throw new Error('Object layer "Objects" was not found.');
+    }
+
+    const coinObjects = objectLayer.objects.filter(object => object.name === 'Coin');
+
+    const exitObject = objectLayer.objects.find(object => object.name === 'LevelExit');
+
+    if (!exitObject) {
+      throw new Error(
+        'Object "LevelExit" was not found.'
+      );
+    }
+
+    this.coins = this.physics.add.staticGroup();
+
+    coinObjects.forEach(coinObject => {
+      this.coins.create(
+        coinObject.x,
+        coinObject.y,
+        'coin'
+      );
+    });
+
+    this.levelExit = this.physics.add.staticImage(
+      exitObject.x,
+      exitObject.y,
+      'level-exit'
+    );
+
+    this.physics.add.overlap(
+      this.player,
+      this.coins,
+      this.collectCoin,
+      null,
+      this
+    );
+
+    this.physics.add.overlap(
+      this.player,
+      this.levelExit,
+      this.completeLevel,
+      null,
+      this
+    );
+  };
+
   collectCoin = (player, coin) => coin.disableBody(true, true);
+  completeLevel = () => console.log('Level completed!');
 }
