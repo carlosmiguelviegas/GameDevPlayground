@@ -11,10 +11,15 @@ export class GameScene extends Phaser.Scene {
       frameWidth: 32,
       frameHeight: 32
     });
+    this.load.image('terrain', 'assets/tilesets/terrain.png');
+    this.load.tilemapTiledJSON('level-01', 'assets/maps/level-01.json');
   };
 
   create = () => {
+    const map = this.make.tilemap({ key: 'level-01' });
     this.createAnimations();
+    const tileset = map.addTilesetImage('terrain', 'terrain');
+    const groundLayer = map.createLayer('Ground', tileset, 0, 0);
     this.player = new Player(this, 480, 270);
     this.cursors = this.input.keyboard.createCursorKeys();
   };
