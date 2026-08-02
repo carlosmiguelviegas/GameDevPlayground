@@ -4,6 +4,7 @@ import Player from '../entities/Player.js';
 export class GameScene extends Phaser.Scene {
   constructor() {
     super('GameScene');
+    this.levelCompleted = false;
   }
 
   preload = () => {
@@ -79,6 +80,21 @@ export class GameScene extends Phaser.Scene {
     }
 
     const coinObjects = objectLayer.objects.filter(object => object.name === 'Coin');
+    this.totalCoins = coinObjects.length;
+    this.collectedCoins = 0;
+    this.coinText = this.add.text(20, 20, `Coins: 0/${this.totalCoins}`, {
+      fontSize: '20px',
+      color: '#ffffff',
+      backgroundColor: '#00000099',
+      padding: {
+        x: 10,
+        y: 6,
+      }
+    }
+    );
+
+    this.coinText.setScrollFactor(0);
+    this.coinText.setDepth(1000);
 
     const exitObject = objectLayer.objects.find(object => object.name === 'LevelExit');
 
@@ -121,6 +137,73 @@ export class GameScene extends Phaser.Scene {
     );
   };
 
-  collectCoin = (player, coin) => coin.disableBody(true, true);
-  completeLevel = () => console.log('Level completed!');
+  collectCoin = (player, coin) => {
+    coin.disableBody(true, true);
+
+    this.collectedCoins++;
+    this.coinText.setText(`Coins: ${this.collectedCoins}/${this.totalCoins}`);
+  };
+
+  completeLevel = () => {
+    if (this.levelCompleted) return;
+    if (this.collectedCoins < this.totalCoins) {
+      this.showTemporaryMessage('Collect all coins first!');
+      return;
+    }
+
+    this.levelCompleted = true;
+
+    this.player.setVelocity(0);
+    this.player.body.enable = false;
+
+    this.showCompletionMessage();
+  };
+
+  showTemporaryMessage = message => {
+    if (this.statusText) this.statusText.destroy();
+
+    this.statusText = this.add.text(this.scale.width / 2, 80, message, {
+      fontSize: '24px',
+      color: '#ffffff',
+      backgroundColor: '#000000cc',
+      padding: {
+        x: 14,
+        y: 8,
+      }
+    }
+    );
+
+    this.statusText
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(1000);
+
+    this.time.delayedCall(1500, () => {
+      this.statusText?.destroy();
+      this.statusText = null;
+    });
+  };
+
+  showCompletionMessage = () => {
+    const completionText = this.add.text(this.scale.width / 2, this.scale.height / 2, 'Level Complete!\nPress R to restart', {
+      fontSize: '32px',
+      align: 'center',
+      color: '#ffffff',
+      backgroundColor: '#000000dd',
+      padding: {
+        x: 24,
+        y: 18,
+      }
+    }
+    );
+
+    completionText
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(1000);
+
+    this.input.keyboard.once('keydown-R', () => {
+      this.scene.restart();
+    });
+  };
 }
