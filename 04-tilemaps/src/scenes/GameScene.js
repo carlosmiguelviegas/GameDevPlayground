@@ -18,16 +18,17 @@ export class GameScene extends Phaser.Scene {
   create = () => {
     const map = this.make.tilemap({ key: 'level-01' });
     const tileset = map.addTilesetImage('terrain', 'terrain');
-    const groundLayer = map.createLayer('Ground', tileset, 0, 0);
+    this.groundLayer = map.createLayer('Ground', tileset, 0, 0);
+    this.groundLayer.setCollisionByProperty({ collides: true, });
     const playerSpawn = map.findObject('Objects', object => object.name === 'PlayerSpawn');
     this.createAnimations();
     this.player = new Player(this, playerSpawn.x, playerSpawn.y);
+    this.physics.add.collider(this.player, this.groundLayer);
     this.cursors = this.input.keyboard.createCursorKeys();
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
     this.cameras.main.startFollow(this.player, true, 0.1, 0.1);
     this.map = map;
-    this.groundLayer = groundLayer;
   };
 
   update = (time, delta) => this.player.update(this.cursors, time);
